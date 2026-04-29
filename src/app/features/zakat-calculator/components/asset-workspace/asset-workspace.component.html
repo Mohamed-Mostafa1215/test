@@ -1,0 +1,374 @@
+<div class="flex flex-col gap-5">
+  <!-- Total Zakat Hero Card -->
+  <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-6 relative overflow-hidden">
+    <!-- Decorative background -->
+    <div class="absolute top-0 left-0 w-48 h-48 bg-gradient-to-br from-emerald-50 to-transparent rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-32 h-32 bg-gradient-to-tl from-amber-50 to-transparent rounded-full translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+
+    <div class="relative flex items-start justify-between gap-4 flex-wrap">
+      <div>
+        <p class="text-sm font-semibold text-gray-500 mb-1 tracking-wide">إجمالي الزكاة المستحقة</p>
+        <div class="flex items-end gap-3">
+          <span class="text-5xl font-black text-[#064e3b] tabular-nums leading-none">
+            {{ store.totalZakat() | number:'1.2-2':'ar-EG' }}
+          </span>
+          <span class="text-xl font-bold text-[#064e3b]/60 mb-1">ج.م</span>
+        </div>
+
+        <!-- Nisab status -->
+        <div class="mt-3 flex items-center gap-2">
+          @if (store.hasReachedNisab()) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500 flex-shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="text-xs font-semibold text-emerald-600">بلغت النصاب — الزكاة واجبة</span>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 flex-shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            <span class="text-xs font-semibold text-amber-600">
+              لم تبلغ النصاب بعد ({{ (store.nisabValueEGP() - store.totalValue()) | number:'1.0-0':'ar-EG' }} ج.م متبقية)
+            </span>
+          }
+        </div>
+      </div>
+
+      <button
+        (click)="store.showReport.set(true)"
+        [disabled]="store.blocks().length === 0"
+        class="btn-primary flex items-center gap-2 text-sm whitespace-nowrap disabled:opacity-40"
+      >
+        <span>إنهاء التقرير</span>
+        <span>📋</span>
+      </button>
+    </div>
+
+    <!-- Nisab Progress Bar -->
+    <div class="mt-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-gray-500">التقدم نحو النصاب</span>
+        <span class="text-xs font-bold text-[#064e3b] tabular-nums">
+          {{ store.nisabProgress() | number:'1.1-1' }}%
+        </span>
+      </div>
+      <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+        <div
+          class="h-full rounded-full nisab-progress-bar transition-all duration-700"
+          [style.width.%]="store.nisabProgress()"
+          [style.background]="store.hasReachedNisab() ? 'linear-gradient(90deg, #064e3b, #10b981)' : 'linear-gradient(90deg, #d4af37, #f0d060)'"
+        ></div>
+      </div>
+      <div class="flex justify-between mt-1.5">
+        <span class="text-xs text-gray-400">0</span>
+        <span class="text-xs text-gray-400 tabular-nums">
+          {{ store.nisabValueEGP() | number:'1.0-0':'ar-EG' }} ج.م (النصاب)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asset Blocks -->
+  <div class="flex flex-col gap-3">
+    @if (store.blocks().length === 0) {
+      <div class="flex flex-col items-center justify-center py-16 px-8 bg-white rounded-3xl border border-dashed border-gray-200">
+        <div class="w-20 h-20 rounded-3xl bg-emerald-50 flex items-center justify-center mb-5 shadow-sm">
+          <span class="text-4xl">🌿</span>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 mb-2">ابدأ حساب زكاتك</h3>
+        <p class="text-sm text-gray-500 text-center max-w-xs leading-relaxed">
+          أضف أصولك الزكوية من النقود والذهب والفضة وغيرها، وسيتم حساب الزكاة المستحقة تلقائيًا
+        </p>
+      </div>
+    } @else {
+      @for (asset of store.blocks(); track asset.id) {
+        <div
+          class="transition-all duration-300"
+          [style.opacity]="deletingId() === asset.id ? '0' : '1'"
+          [style.transform]="deletingId() === asset.id ? 'scale(0.95)' : 'scale(1)'"
+        >
+          <!-- Asset Card -->
+          <div
+            class="asset-card cursor-pointer transition-all duration-200"
+            [style.boxShadow]="store.activeBlockId() === asset.id ? '0 0 0 2px rgba(6,78,59,0.3)' : ''"
+            [style.borderColor]="store.activeBlockId() === asset.id ? asset.color + '40' : ''"
+            (click)="store.selectBlock(asset.id)"
+          >
+            <!-- Card Header -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shadow-sm flex-shrink-0"
+                  [style.backgroundColor]="asset.bgColor"
+                >
+                  {{ asset.icon }}
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-800 text-sm">{{ asset.label }}</h4>
+                  <p class="text-xs text-gray-400 font-medium tabular-nums">
+                    @if ((asset.valueEGP || 0) > 0) {
+                      القيمة: {{ asset.valueEGP | number:'1.0-0':'ar-EG' }} ج.م
+                    } @else {
+                      أدخل البيانات لحساب القيمة
+                    }
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                @if ((asset.zakatEGP || 0) > 0) {
+                  <div class="bg-emerald-50 rounded-xl px-3 py-1.5 border border-emerald-100">
+                    <span class="text-xs font-bold text-[#064e3b] tabular-nums">
+                      {{ asset.zakatEGP | number:'1.2-2':'ar-EG' }} ج.م
+                    </span>
+                  </div>
+                }
+                <button
+                  (click)="$event.stopPropagation(); handleDelete(asset.id)"
+                  class="p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150 active:scale-90"
+                  title="حذف الأصل"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Asset-specific inputs -->
+            <div (click)="$event.stopPropagation()">
+              <!-- Gold Inputs -->
+              @if (asset.type === 'gold') {
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">العيار</label>
+                    <select
+                      [ngModel]="asset.carat || '24'"
+                      (ngModelChange)="store.updateBlock(asset.id, { carat: $event })"
+                      class="select-field text-sm pr-3"
+                    >
+                      <option value="24">عيار 24</option>
+                      <option value="21">عيار 21</option>
+                      <option value="18">عيار 18</option>
+                      <option value="14">عيار 14</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">الوزن (جرام)</label>
+                    <input
+                      type="number" min="0" step="0.1"
+                      [ngModel]="asset.weightGrams"
+                      (ngModelChange)="store.updateBlock(asset.id, { weightGrams: $event })"
+                      placeholder="0.0"
+                      class="input-field text-sm"
+                    />
+                  </div>
+                  @if (asset.weightGrams && (asset.weightGrams || 0) > 0) {
+                    <div class="col-span-2 bg-amber-50 rounded-xl p-3 border border-amber-100">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs text-amber-700 font-semibold">قيمة الذهب السوقية</span>
+                        <span class="text-sm font-bold text-amber-800 tabular-nums">
+                          {{ asset.valueEGP | number:'1.2-2':'ar-EG' }} ج.م
+                        </span>
+                      </div>
+                      @if ((asset.weightGrams || 0) < 85) {
+                        <p class="text-xs text-amber-600 mt-1">
+                          ⚠️ الوزن أقل من النصاب (85 جرام عيار 24) — لا زكاة في هذا الذهب
+                        </p>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Silver Inputs -->
+              @if (asset.type === 'silver') {
+                <div class="grid grid-cols-1 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">الوزن (جرام)</label>
+                    <input
+                      type="number" min="0" step="0.1"
+                      [ngModel]="asset.weightGrams"
+                      (ngModelChange)="store.updateBlock(asset.id, { weightGrams: $event })"
+                      placeholder="0.0"
+                      class="input-field text-sm"
+                    />
+                  </div>
+                  @if (asset.weightGrams && (asset.weightGrams || 0) < 595 && (asset.weightGrams || 0) > 0) {
+                    <div class="bg-gray-50 rounded-xl p-3 border border-gray-200">
+                      <p class="text-xs text-gray-500">
+                        ⚠️ الوزن أقل من النصاب (595 جرام) — لا زكاة في هذه الفضة
+                      </p>
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Cash / Trade Inputs -->
+              @if (asset.type === 'cash' || asset.type === 'trade') {
+                <div>
+                  <!-- 💱 Currency Switcher -->
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="block text-xs font-semibold text-gray-600">
+                      {{ asset.type === 'trade' ? 'قيمة البضاعة' : 'المبلغ' }}
+                    </label>
+                    
+                    <div class="flex bg-gray-100 p-0.5 rounded-lg border border-gray-200">
+                      @for (code of ['EGP', 'USD', 'EUR', 'SAR']; track code) {
+                        <button
+                          (click)="setCurrency(asset.id, code)"
+                          class="px-2 py-1 text-[10px] font-bold rounded-md transition-all sm:px-3"
+                          [class.bg-white]="asset.currencyCode === code"
+                          [class.text-emerald-700]="asset.currencyCode === code"
+                          [class.shadow-sm]="asset.currencyCode === code"
+                          [class.text-gray-400]="asset.currencyCode !== code"
+                        >
+                          {{ code }}
+                        </button>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="relative group">
+                    <input
+                      type="number" min="0" step="100"
+                      [ngModel]="asset.value"
+                      (ngModelChange)="store.updateBlock(asset.id, { value: $event })"
+                      placeholder="0.00"
+                      class="input-field text-sm pr-12"
+                    />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black text-gray-300 group-focus-within:text-emerald-500 transition-colors">
+                      {{ asset.currencyCode }}
+                    </span>
+                  </div>
+
+                  <!-- 🔄 Conversion Info -->
+                  @if (asset.currencyCode !== 'EGP' && asset.value > 0) {
+                    <div class="mt-2 flex items-center gap-2 px-3 py-2 bg-emerald-50/50 border border-emerald-100 rounded-lg animate-in fade-in slide-in-from-top-1 duration-200">
+                      <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                      <p class="text-[10px] text-emerald-800 font-bold">
+                        تقريباً {{ asset.valueEGP | number:'1.0-2' }} ج.م 
+                        <span class="text-emerald-400 font-medium mx-1">/</span>
+                        سعر الصرف: {{ asset.exchangeRate }}
+                      </p>
+                    </div>
+                  }
+                  
+                  <!-- 🦄 Unicorn: Purification Filter (Tathheer) -->
+                  <app-purification-filter [assetId]="asset.id" />
+
+                  <!-- 🦄 Unicorn: Dead-Stock Depreciator (US6) -->
+                  @if (asset.type === 'trade') {
+                    <app-inventory-depreciator [assetId]="asset.id" />
+                  }
+                </div>
+              }
+
+              <!-- Agriculture Inputs -->
+              @if (asset.type === 'agriculture') {
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">الوزن (كيلوجرام)</label>
+                    <input
+                      type="number" min="0"
+                      [ngModel]="asset.weightKg"
+                      (ngModelChange)="store.updateBlock(asset.id, { weightKg: $event })"
+                      placeholder="0"
+                      class="input-field text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">نوع الري</label>
+                    <select
+                      [ngModel]="asset.irrigated ? 'irrigated' : 'rain'"
+                      (ngModelChange)="store.updateBlock(asset.id, { irrigated: $event === 'irrigated' })"
+                      class="select-field text-sm"
+                    >
+                      <option value="rain">بمياه الأمطار (10%)</option>
+                      <option value="irrigated">بالري الصناعي (5%)</option>
+                    </select>
+                  </div>
+                </div>
+              }
+
+              <!-- Livestock Inputs -->
+              @if (asset.type === 'livestock') {
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">نوع الحيوان</label>
+                    <select
+                      [ngModel]="asset.animalType || 'sheep'"
+                      (ngModelChange)="store.updateBlock(asset.id, { animalType: $event })"
+                      class="select-field text-sm"
+                    >
+                      <option value="sheep">غنم</option>
+                      <option value="cow">بقر</option>
+                      <option value="camel">إبل</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">العدد (رأس)</label>
+                    <input
+                      type="number" min="0"
+                      [ngModel]="asset.count"
+                      (ngModelChange)="store.updateBlock(asset.id, { count: $event })"
+                      placeholder="0"
+                      class="input-field text-sm"
+                    />
+                  </div>
+                </div>
+              }
+
+              <!-- Zakat Fitr Inputs -->
+              @if (asset.type === 'zakat_fitr') {
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1.5">عدد الأفراد (أنت ومن تعول)</label>
+                  <input
+                    type="number" min="1"
+                    [ngModel]="asset.persons || 1"
+                    (ngModelChange)="store.updateBlock(asset.id, { persons: $event })"
+                    class="input-field text-sm"
+                  />
+                  <p class="text-xs text-gray-400 mt-1.5 font-medium">40 ج.م للفرد الواحد</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Add Asset Button -->
+  <div class="relative">
+    <button
+      (click)="toggleAddMenu()"
+      class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl border-2 border-dashed border-[#064e3b]/30 text-[#064e3b] font-bold text-sm hover:border-[#064e3b]/60 hover:bg-[#064e3b]/5 transition-all duration-200 active:scale-[0.99] group"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:rotate-90 transition-transform duration-200"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+      <span>إضافة أصل زكوي</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200" [style.transform]="showAddMenu() ? 'rotate(180deg)' : ''"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+
+    @if (showAddMenu()) {
+      <div class="absolute top-full right-0 left-0 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 z-20 animate-scale-in">
+        <p class="text-xs font-bold text-gray-400 px-2 mb-2 tracking-wide">اختر نوع الأصل</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+          @for (at of store.assetTypes; track at.type) {
+            <button
+              (click)="addAsset(at)"
+              class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-gray-50 transition-all duration-150 active:scale-95 relative group border border-transparent hover:border-gray-200"
+            >
+              @if (at.pro && store.plan() === 'individual') {
+                <span class="absolute top-1.5 left-1.5 bg-amber-100 rounded-full p-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                </span>
+              }
+              <span class="text-2xl">{{ at.icon }}</span>
+              <span class="text-xs font-semibold text-gray-700 text-center leading-tight">{{ at.label }}</span>
+              @if (at.pro && store.plan() === 'individual') {
+                <span class="text-xs text-amber-600 font-bold">PRO</span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (showAddMenu()) {
+    <div class="fixed inset-0 z-10" (click)="closeAddMenu()"></div>
+  }
+</div>

@@ -1,0 +1,226 @@
+<section class="bg-slate-100 min-h-screen p-6 md:p-10 animate-fade-in">
+  <!-- Page Header -->
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight">لوحة تحكم الشركات</h1>
+      <p class="text-sm text-slate-400 font-medium mt-1">{{ companyName() }} — عرض Bento</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        مباشر
+      </span>
+    </div>
+  </div>
+
+  <!-- 🧩 Bento Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-min">
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 1: Main Balance (Span 2 cols, 2 rows) -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="md:col-span-2 md:row-span-2 bento-card-hero relative overflow-hidden group">
+      <!-- Decorative orbs -->
+      <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-emerald-400/10 blur-3xl"></div>
+      <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col h-full justify-between">
+        <div>
+          <p class="text-emerald-300 text-xs font-bold mb-1 tracking-wider uppercase">إجمالي الزكاة المستحقة</p>
+          <p class="text-5xl md:text-6xl font-black text-white tabular-nums leading-none mt-3">
+            {{ store.finalZakat() | number:'1.0-0':'ar-EG' }}
+          </p>
+          <p class="text-emerald-300/60 text-lg font-bold mt-1">ج.م</p>
+        </div>
+
+        <div class="mt-8">
+          <p class="text-emerald-200/50 text-xs font-bold mb-3">الوعاء الزكوي</p>
+          <div class="flex items-end gap-4">
+            <div>
+              <p class="text-white/90 text-2xl font-black tabular-nums">{{ store.totalValue() | number:'1.0-0':'ar-EG' }}</p>
+              <p class="text-emerald-300/40 text-xs font-bold">ج.م — إجمالي الأصول</p>
+            </div>
+            <div class="h-10 w-px bg-emerald-400/20"></div>
+            <div>
+              <p class="text-amber-300 text-lg font-black tabular-nums">٢.٥٪</p>
+              <p class="text-emerald-300/40 text-xs font-bold">نسبة الزكاة</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          (click)="generateReport()"
+          [disabled]="isGeneratingReport"
+          class="mt-8 w-full py-4 rounded-2xl font-black text-base transition-all duration-300 active:scale-[0.98]"
+          [class]="isGeneratingReport
+            ? 'bg-white/10 text-white/50 cursor-wait'
+            : 'bg-white text-emerald-900 hover:bg-emerald-50 shadow-lg shadow-black/10 hover:shadow-xl'"
+        >
+          @if (isGeneratingReport) {
+            <span class="inline-flex items-center gap-2">
+              <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              جاري إصدار التقرير...
+            </span>
+          } @else {
+            📄 إصدار تقرير PDF معتمد
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 2: Live Market Pulse                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="bento-card group hover:border-amber-200 transition-all duration-300">
+      <div class="flex items-center justify-between mb-5">
+        <p class="text-xs font-black text-slate-400 tracking-wider uppercase">نبض السوق</p>
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+      </div>
+
+      <!-- Gold 24k -->
+      <div class="mb-5">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-lg">🪙</span>
+          <span class="text-xs font-bold text-slate-500">ذهب عيار 24</span>
+        </div>
+        <p class="text-2xl font-black text-slate-800 tabular-nums">{{ goldPrice24k() | number:'1.2-2':'ar-EG' }}</p>
+        <p class="text-xs text-slate-400 font-medium">ج.م / جرام</p>
+      </div>
+
+      <!-- Gold 21k -->
+      <div class="pt-4 border-t border-slate-100">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-lg">🥇</span>
+          <span class="text-xs font-bold text-slate-500">ذهب عيار 21</span>
+        </div>
+        <p class="text-xl font-black text-slate-700 tabular-nums">{{ goldPrice21k() | number:'1.2-2':'ar-EG' }}</p>
+        <p class="text-xs text-slate-400 font-medium">ج.م / جرام</p>
+      </div>
+
+      <!-- Silver -->
+      <div class="pt-4 border-t border-slate-100">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-lg">🥈</span>
+          <span class="text-xs font-bold text-slate-500">الفضة</span>
+        </div>
+        <p class="text-lg font-black text-slate-600 tabular-nums">{{ market.silverPricePerGram() | number:'1.2-2':'ar-EG' }}</p>
+        <p class="text-xs text-slate-400 font-medium">ج.م / جرام</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 3: Workspace Team — Multiplayer       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="bento-card group hover:border-emerald-200 transition-all duration-300">
+      <div class="flex items-center justify-between mb-5">
+        <p class="text-xs font-black text-slate-400 tracking-wider uppercase">فريق العمل</p>
+        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Multiplayer</span>
+      </div>
+
+      <div class="flex flex-col gap-3 mb-6">
+        @for (member of teamMembers; track member.role) {
+          <div class="flex items-center gap-3 p-3 rounded-2xl transition-colors"
+               [class]="member.invited ? 'bg-amber-50/50 border border-amber-100' : 'bg-slate-50'">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg"
+                 [style.backgroundColor]="member.bgColor || '#f1f5f9'">
+              {{ member.avatar }}
+            </div>
+            <div class="flex-1">
+              <p class="text-sm font-bold text-slate-700">{{ member.name }}</p>
+              <p class="text-xs font-medium"
+                 [class]="member.invited ? 'text-amber-500' : 'text-emerald-500'">
+                {{ member.invited ? 'دعوة معلقة' : 'متصل الآن' }}
+              </p>
+            </div>
+            @if (!member.invited) {
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-200"></span>
+            }
+          </div>
+        }
+      </div>
+
+      <button class="w-full py-3 rounded-xl border-2 border-dashed border-slate-200 text-sm font-bold text-slate-500 hover:text-emerald-600 hover:border-emerald-300 transition-all duration-200 active:scale-[0.98]">
+        + دعوة محاسب
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 4: Nisab Status                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="md:col-span-2 bento-card">
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-xs font-black text-slate-400 tracking-wider uppercase">حالة النصاب</p>
+        <span class="text-xs font-bold px-3 py-1 rounded-full"
+          [class]="store.hasReachedNisab() ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
+        >
+          {{ store.hasReachedNisab() ? 'بلغت النصاب ✓' : 'لم تبلغ النصاب بعد' }}
+        </span>
+      </div>
+
+      <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden mb-3">
+        <div class="h-full rounded-full transition-all duration-1000 ease-out nisab-progress-bar"
+             [style.width.%]="store.nisabProgress()"
+             [class]="store.hasReachedNisab() ? 'bg-gradient-to-l from-emerald-600 to-emerald-400' : 'bg-gradient-to-l from-amber-500 to-amber-300'"
+        ></div>
+      </div>
+
+      <div class="flex justify-between text-xs font-bold text-slate-400">
+        <span class="tabular-nums">{{ store.totalValue() | number:'1.0-0':'ar-EG' }} ج.م</span>
+        <span class="tabular-nums">النصاب: {{ store.nisabValueEGP() | number:'1.0-0':'ar-EG' }} ج.م</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 5: Liabilities Quick View             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="md:col-span-2 bento-card">
+      <p class="text-xs font-black text-slate-400 tracking-wider uppercase mb-4">ملخص الالتزامات</p>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="text-center p-4 bg-sky-50/60 rounded-2xl">
+          <p class="text-xl font-black text-sky-700 tabular-nums">{{ corporate.workspace()?.cashInHandEGP ?? 0 | number:'1.0-0' }}</p>
+          <p class="text-xs font-bold text-sky-400 mt-1">السيولة</p>
+        </div>
+        <div class="text-center p-4 bg-violet-50/60 rounded-2xl">
+          <p class="text-xl font-black text-violet-700 tabular-nums">{{ corporate.workspace()?.receivablesEGP ?? 0 | number:'1.0-0' }}</p>
+          <p class="text-xs font-bold text-violet-400 mt-1">ديون للشركة</p>
+        </div>
+        <div class="text-center p-4 bg-rose-50/60 rounded-2xl">
+          <p class="text-xl font-black text-rose-600 tabular-nums">{{ corporate.workspace()?.payableDebtsEGP ?? 0 | number:'1.0-0' }}</p>
+          <p class="text-xs font-bold text-rose-400 mt-1">ديون على الشركة</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- Card 6: Asset Blocks Summary (Full width)  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="md:col-span-3 lg:col-span-4 bento-card">
+      <p class="text-xs font-black text-slate-400 tracking-wider uppercase mb-5">الأصول الزكوية المضافة</p>
+
+      @if (blockSummaries().length > 0) {
+        <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-thin">
+          @for (block of blockSummaries(); track block.id) {
+            <div class="flex-shrink-0 flex items-center gap-3 px-5 py-4 rounded-2xl border transition-all duration-200 hover:shadow-md cursor-default"
+                 [style.borderColor]="block.color + '33'"
+                 [style.backgroundColor]="block.bgColor">
+              <span class="text-2xl">{{ block.icon }}</span>
+              <div>
+                <p class="text-sm font-black text-slate-700 whitespace-nowrap">{{ block.label }}</p>
+                <p class="text-xs font-bold tabular-nums" [style.color]="block.color">
+                  {{ block.value | number:'1.0-0':'ar-EG' }} ج.م
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="text-center py-8">
+          <p class="text-slate-300 text-4xl mb-3">📦</p>
+          <p class="text-sm font-bold text-slate-400">لم تتم إضافة أصول بعد</p>
+          <p class="text-xs text-slate-300 mt-1">أضف أصولك الزكوية من صفحة الحاسبة</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

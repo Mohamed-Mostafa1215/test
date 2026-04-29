@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+coverage
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+.angular
+server/node_modules
+server/dist

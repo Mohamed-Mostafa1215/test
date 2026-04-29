@@ -1,0 +1,4 @@
+/* Audit Trail Styles — Handled via Tailwind */
+:host {
+  display: block;
+}

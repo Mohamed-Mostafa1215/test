@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+/* 🧪 Micro-animations */
+.drawer-enter {
+  animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism subtle effect for mobile cards */
+.bg-slate-50\/80 {
+  background-color: rgba(248, 250, 252, 0.8);
+}
+
+/* Ensure smooth transitions for hover states */
+button, a {
+  @apply transition-all duration-200;
+}

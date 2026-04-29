@@ -1,0 +1,49 @@
+:host {
+  display: block;
+}
+
+/* Hero card — immersive gradient */
+.bento-card-hero {
+  background: linear-gradient(145deg, #064e3b 0%, #065f46 40%, #047857 100%);
+  border-radius: 1.75rem;
+  padding: 2.5rem;
+  min-height: 420px;
+  box-shadow:
+    0 4px 6px rgba(6, 78, 59, 0.15),
+    0 20px 40px rgba(6, 78, 59, 0.20);
+}
+
+/* Standard card */
+.bento-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+/* Thin scrollbar for asset pills row */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 2px;
+}

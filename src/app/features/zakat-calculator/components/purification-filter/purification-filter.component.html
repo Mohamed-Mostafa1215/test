@@ -1,0 +1,49 @@
+<div class="mt-4 transition-all duration-300">
+  <!-- Toggle Header -->
+  <button 
+    (click)="toggle()"
+    class="flex items-center justify-between w-full px-4 py-3 rounded-xl border transition-all duration-200"
+    [ngClass]="isExpanded() ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-gray-50 border-gray-100 text-gray-500 hover:bg-gray-100'"
+  >
+    <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider">
+      <lucide-icon name="flower" [size]="14" class="text-rose-500" />
+      <span>فلتر التطهير (Tathheer)</span>
+    </div>
+    <lucide-icon 
+      [name]="isExpanded() ? 'chevron-up' : 'chevron-down'" 
+      [size]="14"
+      class="transition-transform duration-200"
+    />
+  </button>
+
+  <!-- Expanded Content -->
+  @if (isExpanded()) {
+    <div class="mt-2 p-4 rounded-xl bg-rose-50/50 border border-rose-100 animate-in slide-in-from-top-2 duration-200">
+      <div class="flex flex-col gap-3">
+        <label class="block text-[10px] font-black text-rose-800 uppercase tracking-widest leading-none">
+          المبالغ المستبعدة من الزكاة (مثلاً: فوائد بنكية)
+        </label>
+        
+        <div class="relative">
+          <input
+            type="number"
+            min="0"
+            [ngModel]="asset?.purificationAmount"
+            (ngModelChange)="updateAmount($event)"
+            placeholder="0.00"
+            class="w-full bg-white border-rose-200 rounded-lg py-2 px-3 text-sm font-bold text-rose-900 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all placeholder:text-rose-200"
+          />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-rose-300">EGP</span>
+        </div>
+
+        <!-- Feedback Badge -->
+        <div class="flex items-start gap-2 p-2 bg-white/80 rounded-lg border border-rose-100/50">
+          <lucide-icon name="info" [size]="12" class="text-rose-500 mt-0.5" />
+          <p class="text-[10px] leading-relaxed text-rose-800 font-medium">
+            سيتم استبعاد هذا الرقم من الوعاء الزكوي وتوجيهه للصدقة العامة، ولن يتم احتساب زكاة (2.5%) عليه.
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

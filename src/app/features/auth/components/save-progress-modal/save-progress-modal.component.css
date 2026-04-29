@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+/* Modal card — scale-in entrance */
+.plg-modal {
+  background: white;
+  border-radius: 1.75rem;
+  max-width: 28rem;
+  width: 100%;
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.15),
+    0 0 0 1px rgba(0,0,0,0.03);
+  overflow: hidden;
+  animation: plg-scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes plg-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Floating label field */
+.plg-field {
+  position: relative;
+}
+
+.plg-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #e2e8f0;
+  background: transparent;
+  padding: 1rem 0 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.25s ease;
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+.plg-input:focus {
+  border-color: #059669;
+}
+
+.plg-input.ng-invalid.ng-touched {
+  border-color: #f43f5e;
+}
+
+.plg-label {
+  position: absolute;
+  right: 0;
+  top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+/* Float up when input focused or has value */
+.plg-input:focus ~ .plg-label,
+.plg-input:not(:placeholder-shown) ~ .plg-label {
+  top: -0.5rem;
+  font-size: 0.6875rem;
+  color: #059669;
+}
+
+.plg-input.ng-invalid.ng-touched ~ .plg-label {
+  color: #f43f5e;
+}

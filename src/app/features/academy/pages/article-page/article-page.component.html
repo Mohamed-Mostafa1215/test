@@ -1,0 +1,57 @@
+<div class="max-w-screen-lg mx-auto px-4 lg:px-8 py-8 lg:py-16">
+  @if (article(); as article) {
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-gray-400 mb-8 font-medium">
+      <a routerLink="/academy" class="hover:text-[#064e3b] transition-colors">أكاديمية نِصاب</a>
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span class="text-gray-600">{{ article.title }}</span>
+    </div>
+
+    <!-- Article Header -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="bg-emerald-50 text-[#064e3b] text-xs font-black px-3 py-1.5 rounded-xl border border-emerald-100 uppercase tracking-wider">
+          {{ article.category }}
+        </span>
+        <span class="text-xs text-gray-400 font-bold flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ article.readTime }}
+        </span>
+      </div>
+      <h1 class="text-4xl lg:text-5xl font-black text-gray-800 leading-tight mb-4">
+        {{ article.title }}
+      </h1>
+      <p class="text-lg text-gray-500 font-medium leading-relaxed">
+        {{ article.excerpt }}
+      </p>
+    </div>
+
+    <!-- Article Content -->
+    <div class="bg-white rounded-3xl shadow-card border border-gray-100 p-8 lg:p-12 mb-10">
+      <div class="prose prose-lg max-w-none text-gray-700 leading-loose font-medium">
+        <p>{{ article.content }}</p>
+      </div>
+    </div>
+
+    <!-- Back Link -->
+    <div class="text-center">
+      <a
+        routerLink="/academy"
+        class="btn-secondary inline-flex items-center gap-2 text-sm"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>العودة للأكاديمية</span>
+      </a>
+    </div>
+
+  } @else {
+    <div class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-20 h-20 rounded-3xl bg-gray-100 flex items-center justify-center mb-6">
+        <span class="text-4xl">📭</span>
+      </div>
+      <h2 class="text-2xl font-black text-gray-800 mb-3">المقال غير موجود</h2>
+      <p class="text-gray-500 mb-6 font-medium">لم يتم العثور على مقال بهذا العنوان.</p>
+      <a routerLink="/academy" class="btn-primary">العودة للأكاديمية</a>
+    </div>
+  }
+</div>

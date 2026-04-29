@@ -1,0 +1,73 @@
+<article class="bg-white rounded-2xl border border-gray-100/80 shadow-sm overflow-hidden mt-6">
+  <div class="p-5 border-b border-gray-50 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="p-2 bg-slate-50 rounded-lg">
+        <lucide-icon name="history" [size]="16" class="text-slate-500" />
+      </div>
+      <div>
+        <h3 class="text-sm font-black text-slate-800 tracking-tight leading-none">سجل التدقيق (Live Audit)</h3>
+        <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest font-bold">بث مباشر للتحديثات</p>
+      </div>
+    </div>
+    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-black rounded-full animate-pulse">LIVE</span>
+  </div>
+
+  <div class="p-5">
+    @if (store.auditLog().length === 0) {
+      <div class="flex flex-col items-center justify-center py-8 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-100">
+        <lucide-icon name="history" [size]="24" class="text-slate-200 mb-2" />
+        <p class="text-xs text-slate-400 font-medium">ابدأ بإضافة الأصول لمشاهدة السجل.</p>
+      </div>
+    } @else {
+      <div class="flex flex-col space-y-4">
+        @for (entry of store.auditLog(); track entry.id) {
+          <div class="flex items-start gap-3 group">
+            <!-- Timeline Line -->
+            <div class="flex flex-col items-center mt-1">
+              <div class="p-1 rounded-full border border-gray-100 group-hover:border-slate-300 transition-colors">
+                <lucide-icon [name]="getIcon(entry.actionType)" [size]="10" [class]="getColor(entry.actionType)" />
+              </div>
+              @if (!$last) {
+                <div class="w-px h-full min-h-[20px] bg-slate-50 group-hover:bg-slate-100 transition-colors mt-1"></div>
+              }
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 pb-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-bold text-slate-700">{{ formatDiff(entry) }}</h4>
+                <time class="text-[9px] font-black text-slate-300 uppercase tracking-tighter shrink-0">
+                  {{ entry.timestamp | date:'shortTime' }}
+                </time>
+              </div>
+              @if (entry.actionType === 'UPDATE') {
+                <div class="mt-1 flex flex-wrap gap-1">
+                  @for (key of (entry.newValue | keyvalue); track key.key) {
+                    <span class="px-1.5 py-0.5 bg-slate-50 text-slate-400 text-[9px] font-medium rounded border border-slate-100/50">
+                      {{ key.key }}: {{ key.value }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Footer Pro CTA if Individual -->
+  @if (store.plan() === 'individual') {
+    <div class="px-5 py-4 bg-slate-800 text-white rounded-b-2xl">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-white/10 rounded-lg">
+          <lucide-icon name="alert-circle" [size]="14" />
+        </div>
+        <div class="flex-1">
+          <p class="text-[10px] font-bold leading-tight opacity-70">اشترك في باقة الشركات لتصدير تقارير تدقيق رسمية جاهزة للتحصيل.</p>
+          <button (click)="store.showUpgrade.set(true)" class="mt-2 text-[9px] font-black uppercase text-amber-400 hover:text-amber-300 underline tracking-widest decoration-amber-500/30">ترقية الحساب الآن</button>
+        </div>
+      </div>
+    </div>
+  }
+</article>

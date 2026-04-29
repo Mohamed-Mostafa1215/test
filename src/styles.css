@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+
+:root {
+  /* ألوان زر التواصل من العميل */
+  --color-contact: #25D366;
+  --color-contact-dark: #128C7E;
+  --color-contact-light: #dcf8c6;
+
+  /* ألوان تطبيق نِصاب */
+  --primary: 160 84% 16%;
+  --primary-foreground: 0 0% 100%;
+  --background: 210 20% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 45 93% 47%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 160 84% 16%;
+  --radius: 1rem;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --emerald-deep: #064e3b;
+  --emerald-mid: #065f46;
+  --emerald-light: #d1fae5;
+
+  /* Unicorn: Purification Rose */
+  --purification: #f43f5e;
+  --purification-bg: #fff1f2;
+  --purification-border: #fecdd3;
+  --purification-foreground: #881337;
+}
+
+@theme {
+  --font-cairo: "Cairo", sans-serif;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(6, 78, 59, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(6, 78, 59, 0.10);
+}
+
+@utility container {
+  margin: 0 auto;
+}
+
+@utility font-cairo {
+  font-family: 'Cairo', sans-serif;
+}
+
+@utility text-gold {
+  color: #d4af37;
+}
+
+@utility bg-gold {
+  background-color: #d4af37;
+}
+
+@utility border-gold {
+  border-color: #d4af37;
+}
+
+@utility bg-emerald-deep {
+  background-color: #064e3b;
+}
+
+@utility text-emerald-deep {
+  color: #064e3b;
+}
+
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility nisab-progress-bar {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility gold-shimmer {
+  background: linear-gradient(135deg, #d4af37 0%, #f0d060 50%, #b8960c 100%);
+}
+
+@utility emerald-gradient {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility shadow-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(6, 78, 59, 0.06);
+}
+
+@utility shadow-card-hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(6, 78, 59, 0.10);
+}
+
+@utility knowledge-panel-bg {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+}
+
+@utility animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+@utility animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Cairo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#064e3b] text-white font-semibold rounded-2xl px-6 py-3 transition-all duration-200 hover:bg-[#065f46] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-[#064e3b] font-semibold rounded-2xl px-6 py-3 border border-[#064e3b]/20 transition-all duration-200 hover:bg-[#f0fdf4] active:scale-95;
+  }
+
+  .btn-gold {
+    @apply text-white font-bold rounded-2xl px-6 py-3 transition-all duration-200 active:scale-95;
+    background: linear-gradient(135deg, #d4af37 0%, #b8960c 100%);
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #e8c547 0%, #d4af37 100%);
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
+  }
+
+  .input-field {
+    @apply w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#064e3b]/30 focus:border-[#064e3b] transition-all duration-200;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .select-field {
+    @apply w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#064e3b]/30 focus:border-[#064e3b] transition-all duration-200 cursor-pointer;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .asset-card {
+    @apply bg-white rounded-2xl border border-gray-100 p-5 transition-all duration-300 shadow-card;
+  }
+
+  .asset-card:hover {
+    @apply shadow-card-hover border-[#064e3b]/10;
+  }
+
+  .knowledge-quote {
+    @apply bg-gradient-to-br from-[#064e3b]/5 to-[#064e3b]/10 border-r-4 border-[#064e3b] rounded-xl p-4;
+  }
+
+  .badge-privacy {
+    @apply inline-flex items-center gap-2 bg-emerald-50 text-[#064e3b] text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200;
+  }
+
+  .pro-badge {
+    @apply inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full border border-amber-200;
+  }
+
+  /* Purification Filter Styling */
+  .purification-input {
+    @apply bg-[var(--purification-bg)] border-[var(--purification-border)] text-[var(--purification-foreground)] placeholder-rose-300 focus:ring-rose-200 focus:border-rose-400;
+  }
+
+  .audit-timeline-item {
+    @apply relative pr-8 pb-8 last:pb-0 border-r border-gray-100;
+  }
+
+  .audit-timeline-dot {
+    @apply absolute -right-[5px] top-1 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1fae5;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6ee7b7;
+}

@@ -1,0 +1,111 @@
+<!-- Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div class="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" (click)="close()"></div>
+
+  <!-- Modal Card -->
+  <div class="plg-modal relative z-10">
+    <!-- Gold accent line -->
+    <div class="h-1.5 w-full rounded-t-3xl bg-gradient-to-l from-emerald-500 via-emerald-400 to-amber-400"></div>
+
+    <div class="p-8 md:p-10">
+      <!-- Close button -->
+      <button (click)="close()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors" aria-label="إغلاق">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-4 border border-emerald-100">
+          <span class="text-3xl">🚀</span>
+        </div>
+        <h2 class="text-2xl font-black text-slate-800 mb-2">عمل رائع! ميزانيتك جاهزة.</h2>
+        <p class="text-sm text-slate-400 font-medium leading-relaxed max-w-sm mx-auto">
+          لحفظ هذه البيانات وإصدار التقرير المعتمد، قم بإنشاء حساب شركتك الآن.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+
+        <!-- Email -->
+        <div class="plg-field">
+          <input
+            id="plg-email"
+            type="email"
+            formControlName="email"
+            placeholder=" "
+            class="plg-input peer"
+            autocomplete="email"
+          >
+          <label for="plg-email" class="plg-label">البريد الإلكتروني</label>
+          @if (hasError('email', 'required')) {
+            <p class="text-xs text-rose-500 font-bold mt-1.5">البريد الإلكتروني مطلوب</p>
+          }
+          @if (hasError('email', 'email')) {
+            <p class="text-xs text-rose-500 font-bold mt-1.5">صيغة البريد غير صحيحة</p>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="plg-field">
+          <input
+            id="plg-password"
+            type="password"
+            formControlName="password"
+            placeholder=" "
+            class="plg-input peer"
+            autocomplete="new-password"
+          >
+          <label for="plg-password" class="plg-label">كلمة المرور</label>
+          @if (hasError('password', 'required')) {
+            <p class="text-xs text-rose-500 font-bold mt-1.5">كلمة المرور مطلوبة</p>
+          }
+          @if (hasError('password', 'minlength')) {
+            <p class="text-xs text-rose-500 font-bold mt-1.5">يجب أن تكون 6 أحرف على الأقل</p>
+          }
+        </div>
+
+        <!-- Company Name (Optional) -->
+        <div class="plg-field">
+          <input
+            id="plg-company"
+            type="text"
+            formControlName="companyName"
+            placeholder=" "
+            class="plg-input peer"
+          >
+          <label for="plg-company" class="plg-label">اسم الشركة (اختياري)</label>
+        </div>
+
+        <!-- Error message -->
+        @if (errorMessage()) {
+          <p class="text-sm text-rose-500 font-bold text-center bg-rose-50 rounded-xl p-3">{{ errorMessage() }}</p>
+        }
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="w-full py-4 rounded-2xl font-black text-base transition-all duration-300 active:scale-[0.98] mt-2"
+          [class]="isLoading()
+            ? 'bg-emerald-300 text-white cursor-wait'
+            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-200 hover:shadow-xl'"
+        >
+          @if (isLoading()) {
+            <span class="inline-flex items-center gap-2">
+              <span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              جاري إنشاء الحساب...
+            </span>
+          } @else {
+            إنشاء حساب برو ➔
+          }
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <p class="text-center text-xs text-slate-400 font-medium mt-6">
+        بياناتك محمية بتشفير AES-256. لا نشاركها مع أطراف خارجية.
+      </p>
+    </div>
+  </div>
+</div>
